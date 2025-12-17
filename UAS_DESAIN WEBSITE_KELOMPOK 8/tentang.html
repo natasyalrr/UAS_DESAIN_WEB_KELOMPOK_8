@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYNNA - Tentang Kami</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://picsum.photos/1200/400?fashion&concept') center center/cover no-repeat;
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 50px;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 0.5rem;
+            background-color: var(--bs-body-bg);
+            border: 1px solid var(--bs-border-color);
+            transition: all 0.3s ease;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .value-card i {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+        
+        [data-bs-theme="dark"] .value-card {
+            background-color: #343a40;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body data-bs-theme="light">
+    
+<nav class="navbar navbar-expand-lg sticky-top bg-body shadow-sm">
+    <div class="container">
+        
+        <!-- BRAND KYNNA (Kiri) -->
+        <a class="navbar-brand fw-bold" href="index.html">KYNNA</a>
+
+        <!-- MOBILE VIEW: Dark Mode, Auth Links, Hamburger (Kanan) -->
+        <div class="d-flex d-lg-none align-items-center gap-2"> 
+            
+            <button class="btn btn-sm border-0 p-0" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+            </button>
+
+            <div id="auth-links-mobile"></div>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <!-- MENU & DESKTOP ITEMS -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Menu Links (Tengah) -->
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                <li class="nav-item"><a class="nav-link active" href="tentang.html">Tentang</a></li>
+                <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+            </ul>
+
+            <!-- Dark Mode & Auth Links (Kanan) -->
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm border-0 p-1 d-none d-lg-block" id="darkModeToggleDesktop" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                    <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+                </button>
+
+                <div id="auth-links"></div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <main class="container py-5">
+        
+        <!-- Hero Section -->
+        <header class="about-hero text-center mb-5">
+            <h1 class="display-3 fw-bold">Tentang KYNNA</h1>
+            <p class="lead fw-light mt-3">Style that Speaks You</p>
+        </header>
+
+        <!-- Intro Section -->
+        <section class="mb-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-3 text-warning">Siapa Kami?</h2>
+                    <p class="fs-5 mb-3">
+                        KYNNA adalah brand fashion terkemuka yang berkomitmen untuk menghadirkan koleksi berkualitas tinggi dengan desain modern dan elegan. Kami memahami bahwa fashion bukan hanya tentang pakaian, tetapi tentang mengekspresikan identitas dan kepercayaan diri Anda.
+                    </p>
+                    <p class="fs-5">
+                        Sejak didirikan, KYNNA terus berinovasi dalam menciptakan produk yang tidak hanya indah dipandang, tetapi juga nyaman digunakan dan terjangkau untuk semua kalangan.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://picsum.photos/400/300?fashion&detail" alt="KYNNA Brand" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="mb-5 py-5" style="background-color: var(--color-bg); border-radius: 0.5rem;">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5">Visi & Misi Kami</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="value-card">
+                            <h4 class="fw-bold mb-3">Visi</h4>
+                            <p>Menjadi brand fashion pilihan utama yang dikenal karena kualitas, inovasi, dan komitmen terhadap kepuasan pelanggan di seluruh Indonesia.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="value-card">
+                            <i class="bi bi-target"></i>
+                            <h4 class="fw-bold mb-3">Misi</h4>
+                            <p>Menyediakan produk fashion berkualitas premium dengan harga terjangkau, memberikan pengalaman berbelanja terbaik, dan menginspirasi setiap pelanggan untuk tampil percaya diri.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section class="mb-5">
+            <h2 class="text-center fw-bold mb-5">Nilai-Nilai Inti Kami</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="bi bi-gem"></i>
+                        <h5 class="fw-bold">Kualitas</h5>
+                        <p>Kami tidak pernah berkompromi dengan kualitas. Setiap produk melalui standar kontrol kualitas yang ketat sebelum sampai ke tangan Anda.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="bi bi-lightbulb"></i>
+                        <h5 class="fw-bold">Inovasi</h5>
+                        <p>Kami selalu mengikuti tren fashion terkini dan menciptakan desain original yang memberikan pilihan unik kepada pelanggan kami.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="bi bi-heart"></i>
+                        <h5 class="fw-bold">Kepuasan Pelanggan</h5>
+                        <p>Kepuasan Anda adalah prioritas utama kami. Tim customer service kami siap membantu Anda 24/7 dengan sepenuh hati.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4 mt-3">
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="bi bi-shield-check"></i>
+                        <h5 class="fw-bold">Integritas</h5>
+                        <p>Kami berkomitmen untuk transparan dalam setiap transaksi dan memberikan informasi produk yang jujur dan akurat.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="bi bi-graph-up"></i>
+                        <h5 class="fw-bold">Pertumbuhan Berkelanjutan</h5>
+                        <p>Kami terus berkembang dengan mendengarkan feedback pelanggan dan meningkatkan layanan secara konsisten.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="bi bi-people"></i>
+                        <h5 class="fw-bold">Komunitas</h5>
+                        <p>Kami percaya bahwa fashion adalah tentang komunitas. KYNNA bukan hanya brand, tetapi keluarga bagi para pelanggan setia kami.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="mb-5 py-5" style="background-color: var(--color-bg); border-radius: 0.5rem;">
+            <div class="container">
+                <h2 class="text-center fw-bold mb-5">Mengapa Memilih KYNNA?</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-check-circle-fill text-warning me-3 fs-5"></i>
+                            <div>
+                                <h5 class="fw-bold">Produk Berkualitas Premium</h5>
+                                <p class="mb-0">Bahan pilihan dan jahitan yang rapi menjamin daya tahan produk kami.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-check-circle-fill text-warning me-3 fs-5"></i>
+                            <div>
+                                <h5 class="fw-bold">Harga Kompetitif</h5>
+                                <p class="mb-0">Dapatkan kualitas terbaik dengan harga yang terjangkau dan nilai terbaik untuk uang Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-check-circle-fill text-warning me-3 fs-5"></i>
+                            <div>
+                                <h5 class="fw-bold">Pengiriman Cepat & Aman</h5>
+                                <p class="mb-0">Kami bekerja sama dengan kurir terpercaya untuk memastikan produk sampai dengan selamat.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-check-circle-fill text-warning me-3 fs-5"></i>
+                            <div>
+                                <h5 class="fw-bold">Layanan Pelanggan Responsif</h5>
+                                <p class="mb-0">Tim kami siap membantu menjawab pertanyaan dan menyelesaikan masalah dengan cepat.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-check-circle-fill text-warning me-3 fs-5"></i>
+                            <div>
+                                <h5 class="fw-bold">Garansi Kepuasan</h5>
+                                <p class="mb-0">Jika Anda tidak puas, kami menawarkan kebijakan pengembalian yang mudah dan tanpa ribet.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex mb-3">
+                            <i class="bi bi-check-circle-fill text-warning me-3 fs-5"></i>
+                            <div>
+                                <h5 class="fw-bold">Koleksi Terlengkap</h5>
+                                <p class="mb-0">Dari casual hingga formal, kami memiliki berbagai pilihan untuk semua gaya dan preferensi Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="text-center py-5">
+            <h2 class="fw-bold mb-3">Bergabunglah dengan Komunitas KYNNA</h2>
+            <p class="lead text-muted mb-4">Temukan gaya Anda dan ekspresikan diri dengan koleksi eksklusif KYNNA kami.</p>
+            <a href="produk.html" class="btn btn-warning btn-lg fw-bold me-3">
+                <i class="bi bi-shop me-2"></i>Jelajahi Produk
+            </a>
+            <a href="kontak.html" class="btn btn-outline-secondary btn-lg fw-bold">
+                <i class="bi bi-chat-dots me-2"></i>Hubungi Kami
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 mt-5 border-top">
+        <p class="mb-0 small text-muted">&copy; 2024 KYNNA Fashion. Style that Speaks You.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> 
+    <script src="js/script.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            if (typeof updateCartCount === 'function') { updateCartCount(); }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYNNA - Detail Produk</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+    <style>
+        /* CSS Tambahan untuk Dark Mode Navbar */
+        :root[data-bs-theme="dark"] .navbar-dark-override {
+            background-color: #212529 !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5) !important;
+        }
+
+        :root[data-bs-theme="dark"] .navbar-dark-override .navbar-brand,
+        :root[data-bs-theme="dark"] .navbar-dark-override .nav-link,
+        :root[data-bs-theme="dark"] .navbar-dark-override .navbar-toggler-icon {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        :root[data-bs-theme="dark"] .navbar-dark-override .nav-link:hover {
+            color: #ffc107 !important;
+        }
+
+        :root[data-bs-theme="dark"] .navbar-dark-override .btn-outline-dark {
+            color: #fff;
+            border-color: #ffc107;
+        }
+        :root[data-bs-theme="dark"] .navbar-dark-override .btn-outline-dark:hover {
+            color: #212529;
+            background-color: #ffc107;
+            border-color: #ffc107;
+        }
+
+        /* DARK MODE OVERRIDE untuk Card Rekomendasi */
+        :root[data-bs-theme="dark"] .card {
+            background-color: #343a40;
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--bs-body-color);
+        }
+        
+        /* DARK MODE OVERRIDE untuk Ulasan */
+        :root[data-bs-theme="dark"] .review-box {
+            background-color: #343a40;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3) !important;
+        }
+
+        /* DARK MODE OVERRIDE untuk Form Select/Input */
+        :root[data-bs-theme="dark"] .form-select {
+            background-color: #495057;
+            color: white;
+            border-color: #5a6268;
+        }
+        
+        :root[data-bs-theme="dark"] .form-label {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* DARK MODE OVERRIDE untuk elemen teks */
+        :root[data-bs-theme="dark"] .text-dark {
+            color: inherit !important;
+        }
+        
+        :root[data-bs-theme="dark"] .text-body {
+            color: inherit !important;
+        }
+
+        :root[data-bs-theme="dark"] .badge.bg-secondary {
+            background-color: #6c757d !important;
+            color: white !important;
+        }
+
+        /* CSS KHUSUS UNTUK INFO STOCK & TERJUAL */
+        .stock-info-box {
+            border: 2px solid var(--color-primary);
+            border-radius: 0.5rem;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: var(--bs-body-bg);
+        }
+
+        :root[data-bs-theme="dark"] .stock-info-box {
+            background-color: #343a40;
+            border-color: var(--color-primary);
+        }
+
+        .stock-stat {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .stock-stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .stock-stat-label {
+            font-size: 0.9rem;
+            color: var(--bs-secondary-color);
+            margin-top: 5px;
+        }
+
+        .stock-bar {
+            height: 8px;
+            background-color: var(--bs-border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .stock-bar-fill {
+            height: 100%;
+            background-color: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+
+        .stock-status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .stock-status-available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .stock-status-limited {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .stock-status-out {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        :root[data-bs-theme="dark"] .stock-status-available {
+            background-color: rgba(13, 110, 253, 0.15);
+            color: #66b3ff;
+        }
+
+        :root[data-bs-theme="dark"] .stock-status-limited {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+        }
+
+        :root[data-bs-theme="dark"] .stock-status-out {
+            background-color: rgba(220, 53, 69, 0.15);
+            color: #ff6b6b;
+        }
+
+        /* CSS KHUSUS REVIEW PELANGGAN */
+        .review-box {
+            border: 1px solid #dee2e6;
+            border-radius: 0.25rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background-color: var(--bs-body-bg);
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .star-rating {
+            color: #ffc107;
+            font-size: 1.2rem;
+        }
+
+        /* Review dengan Gambar */
+        .review-with-image {
+            display: grid;
+            grid-template-columns: 1fr 150px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .review-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 576px) {
+            .review-with-image {
+                grid-template-columns: 1fr;
+            }
+            .review-image {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body data-bs-theme="light">
+    
+    <nav class="navbar navbar-expand-lg sticky-top bg-body shadow-sm navbar-dark-override">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">KYNNA</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <button class="btn btn-sm me-3 border-0" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                    <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+                </button>
+                
+               <a href="keranjang.html" class="btn btn-outline-secondary position-relative me-2">
+                    <i class="bi bi-cart"></i> Keranjang
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" id="cart-count">0</span>
+                </a>
+                <div id="auth-links"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row g-5" id="product-detail-container">
+        </div>
+
+        <!-- SECTION INFO STOCK & TERJUAL (BARU!) -->
+        <section class="mt-5 pt-5 border-top" id="stock-sold-section">
+        </section>
+
+        <section class="mt-5 pt-5 border-top">
+            <h3 class="fw-bold mb-4">⭐ Ulasan Pelanggan (<span id="review-count">0</span>)</h3>
+            <div id="reviews-container">
+            </div>
+        </section>
+
+        <section class="mt-5 pt-5 border-top">
+            <h3 class="mb-4 fw-bold">Rekomendasi Produk Lain</h3>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                <div class="col">
+                    <a href="detail-produk.html?id=p4" class="text-decoration-none text-dark">
+                        <div class="card h-100 product-card shadow-sm">
+                            <div class="product-image-placeholder placeholder-img-celana"></div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-semibold product-name">Denim Wide Leg Pants</h5>
+                                <p class="card-text text-warning fw-bold mb-3 product-price">Rp250.000</p>
+                                <button class="btn btn-sm btn-outline-warning mt-auto w-100">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="detail-produk.html?id=p3" class="text-decoration-none text-dark">
+                        <div class="card h-100 product-card shadow-sm">
+                            <div class="product-image-placeholder placeholder-img-jilbab"></div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-semibold product-name">Basic Jilbab Segiempat Voal</h5>
+                                <p class="card-text text-warning fw-bold mb-3 product-price">Rp55.000</p>
+                                <button class="btn btn-sm btn-outline-warning mt-auto w-100">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="detail-produk.html?id=p5" class="text-decoration-none text-dark">
+                        <div class="card h-100 product-card shadow-sm">
+                            <div class="product-image-placeholder placeholder-img-outer"></div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-semibold product-name">Long Cardigan Rajut</h5>
+                                <p class="card-text text-warning fw-bold mb-3 product-price">Rp185.000</p>
+                                <button class="btn btn-sm btn-outline-warning mt-auto w-100">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="detail-produk.html?id=p2" class="text-decoration-none text-dark">
+                        <div class="card h-100 product-card shadow-sm">
+                            <div class="product-image-placeholder placeholder-img-baju"></div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-semibold product-name">Oversize T-Shirt White</h5>
+                                <p class="card-text text-warning fw-bold mb-3 product-price">Rp120.000</p>
+                                <button class="btn btn-sm btn-outline-warning mt-auto w-100">Lihat Detail</button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 mt-5 border-top">
+        <p class="mb-0 small text-muted">&copy; 2024 KYNNA Fashion. Style that Speaks You.</p>
+        <p class="small"><a href="admin-login.html" class="text-muted text-decoration-none">Admin Login</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> 
+    <script src="js/script.js"></script> 
+
+    <script>
+        /**
+         * Fungsi untuk menghasilkan HTML bintang rating
+         */
+        function renderStarRating(rating) {
+            let starsHtml = '<span class="star-rating">';
+            for (let i = 1; i <= 5; i++) {
+                if (rating >= i) {
+                    starsHtml += '<i class="bi bi-star-fill"></i>';
+                } else if (rating > i - 1 && rating < i) {
+                    starsHtml += '<i class="bi bi-star-half"></i>';
+                } else {
+                    starsHtml += '<i class="bi bi-star"></i>';
+                }
+            }
+            starsHtml += '</span>';
+            return starsHtml;
+        }
+
+        /**
+         * Merender ulasan pelanggan dengan gambar
+         */
+        function renderProductReviews(productId) {
+            const reviews = productReviews[productId] || [];
+            const container = $('#reviews-container');
+            container.empty();
+            $('#review-count').text(reviews.length);
+
+            if (reviews.length === 0) {
+                container.html('<p class="text-center text-muted">Belum ada ulasan untuk produk ini.</p>');
+                return;
+            }
+
+            reviews.forEach((review, index) => {
+                // Generate random review images
+                const reviewImageUrl = `https://picsum.photos/150/150?random=${index + 100}&clothing&lifestyle`;
+                
+                const reviewHtml = `
+                    <div class="review-box">
+                        <div class="review-header">
+                            <h6 class="mb-0 fw-bold">${review.name}</h6>
+                            <div class="star-rating-display">${renderStarRating(review.rating)}</div>
+                        </div>
+                        <div class="review-with-image">
+                            <div>
+                                <p class="mb-2 text-body">${review.comment}</p>
+                                <small class="text-muted">Tanggal: ${review.date}</small>
+                            </div>
+                            <img src="${reviewImageUrl}" alt="Review ${review.name}" class="review-image">
+                        </div>
+                    </div>
+                `;
+                container.append(reviewHtml);
+            });
+        }
+
+        /**
+         * Render Info Stock & Terjual (SECTION BARU!)
+         */
+        function renderStockSoldInfo(product) {
+            const section = $('#stock-sold-section');
+            const totalSold = product.sold;
+            const remainingStock = product.stock;
+            const totalItems = totalSold + remainingStock;
+            const soldPercentage = ((totalSold / totalItems) * 100).toFixed(1);
+            
+            let statusClass = 'stock-status-available';
+            let statusText = 'Stok Tersedia';
+
+            if (remainingStock === 0) {
+                statusClass = 'stock-status-out';
+                statusText = 'Produk Habis';
+            } else if (remainingStock < 20) {
+                statusClass = 'stock-status-limited';
+                statusText = 'Stok Terbatas';
+            }
+
+            const html = `
+                <h3 class="fw-bold mb-4"><i class="bi bi-graph-up me-2 text-warning"></i>Info Ketersediaan & Popularitas</h3>
+                
+                <div class="stock-info-box">
+                    <div class="row justify-content-center align-items-center">
+                        <div class="col-md-5 mb-4 mb-md-0">
+                            <div class="row g-3 text-center">
+                                <div class="col-6 stock-stat">
+                                    <div class="stock-stat-number text-danger">${totalSold}</div>
+                                    <div class="stock-stat-label">
+                                        <i class="bi bi-fire me-1"></i>Sudah Terjual
+                                    </div>
+                                </div>
+                                <div class="col-6 stock-stat">
+                                    <div class="stock-stat-number text-success">${remainingStock}</div>
+                                    <div class="stock-stat-label">
+                                        <i class="bi bi-box me-1"></i>Sisa Stock
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-3 px-3">
+                                <small class="text-muted d-block mb-2 text-center">Progres Terjual (${soldPercentage}%)</small>
+                                <div class="stock-bar">
+                                    <div class="stock-bar-fill" style="width: ${soldPercentage}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-5 d-flex flex-column justify-content-center">
+                            <div class="mb-3 text-center">
+                                <span class="stock-status-badge ${statusClass}">
+                                    <i class="bi bi-info-circle me-1"></i>${statusText}
+                                </span>
+                            </div>
+                            
+                            <div class="card p-3 border-0 text-center">
+                                <h6 class="fw-bold mb-3">📊 Statistik Produk</h6>
+                                <ul class="list-unstyled small">
+                                    <li class="mb-2"><strong>Total Peminat:</strong> ${totalItems.toLocaleString('id-ID')} orang</li>
+                                    <li class="mb-2"><strong>Popularitas:</strong> 
+                                        ${totalSold >= 300 ? '<span class="badge bg-danger">🔥 Trending</span>' : 
+                                          totalSold >= 150 ? '<span class="badge bg-warning">Populer</span>' : 
+                                          '<span class="badge bg-secondary">Stabil</span>'}
+                                    </li>
+                                    <li><strong>Rating Rata-rata:</strong> ${getAverageRating(product.id).toFixed(1)} / 5.0</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            section.html(html);
+        }
+
+        /**
+         * Merender detail produk ke halaman
+         */
+        function renderDetailProduct(productId) {
+            const product = getProductById(productId);
+            const container = $('#product-detail-container');
+            container.empty();
+
+            if (!product) {
+                container.html('<div class="col-12"><p class="text-center text-danger">Produk tidak ditemukan.</p><a href="produk.html" class="btn btn-primary">Kembali ke Katalog</a></div>');
+                $('title').text('KYNNA - Produk Tidak Ditemukan');
+                return;
+            }
+
+            $('title').text(`KYNNA - ${product.name}`);
+
+            const isVariantProduct = product.variants.some(v => v.sizes);
+
+            let colorOptions = '<option>Pilih Warna</option>';
+            let colorSelect = `
+                <select class="form-select" id="color-select" required>
+                    ${colorOptions}
+                </select>
+            `;
+
+            let sizeSelect = `
+                <select class="form-select" id="size-select" required disabled>
+                    <option>Pilih Ukuran</option>
+                </select>
+            `;
+            
+            if (isVariantProduct) {
+                product.variants.forEach(variant => {
+                    colorOptions += `<option value="${variant.color}">${variant.color}</option>`;
+                });
+                colorSelect = `
+                    <label for="color-select" class="form-label fw-semibold">Warna:</label>
+                    <select class="form-select mb-3" id="color-select" required>
+                        <option value="">Pilih Warna</option>
+                        ${colorOptions}
+                    </select>
+                `;
+            } else {
+                const variant = product.variants[0];
+                colorSelect = `
+                    <input type="hidden" id="color-select" value="${variant.color}">
+                    <p class="mb-1 fw-semibold">Warna:</p>
+                    <span class="badge bg-secondary mb-3">${variant.color}</span>
+                `;
+                sizeSelect = `
+                    <input type="hidden" id="size-select" value="${variant.size || 'All Size'}">
+                    <p class="mb-1 fw-semibold">Ukuran:</p>
+                    <span class="badge bg-secondary">${variant.size || 'All Size'}</span>
+                `;
+            }
+
+            const detailHtml = `
+                <div class="col-md-6">
+                    <div class="product-image-placeholder ${product.imageClass} rounded shadow-lg" style="height: 500px;"></div>
+                </div>
+                <div class="col-md-6">
+                    <span class="badge bg-secondary mb-2">${product.category}</span>
+                    <h1 class="display-5 fw-bold mb-3">${product.name}</h1>
+                    <p class="lead text-warning fw-bold mb-4">${formatRupiah(product.price)}</p>
+                    
+                    <h5 class="fw-semibold mt-4">Deskripsi Produk:</h5>
+                    <p>${product.description}</p>
+                    
+                    <form id="add-to-cart-form" data-product-id="${product.id}">
+                        ${isVariantProduct ? colorSelect : colorSelect}
+                        <div class="mb-3">
+                            ${isVariantProduct ? `<label for="size-select" class="form-label fw-semibold">Ukuran:</label>` : ''}
+                            ${sizeSelect}
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg fw-bold"><i class="bi bi-bag-plus me-2"></i> Tambah ke Keranjang</button>
+                            <a href="keranjang.html" class="btn btn-outline-secondary btn-lg">Lihat Keranjang</a>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            container.html(detailHtml);
+
+            // Logic untuk update dropdown ukuran saat warna berubah
+            const colorSelectElement = $('#color-select');
+            colorSelectElement.on('change', function() {
+                const selectedColor = $(this).val();
+                const sizeSelect = $('#size-select');
+                sizeSelect.empty().append('<option value="">Pilih Ukuran</option>');
+                
+                if (selectedColor) {
+                    const selectedVariant = product.variants.find(v => v.color === selectedColor);
+                    if (selectedVariant && selectedVariant.sizes) {
+                        selectedVariant.sizes.forEach(size => {
+                            sizeSelect.append(`<option value="${size}">${size}</option>`);
+                        });
+                        sizeSelect.prop('disabled', false);
+                    } else if (selectedVariant && selectedVariant.size) { 
+                        sizeSelect.append(`<option value="${selectedVariant.size}">${selectedVariant.size}</option>`);
+                        sizeSelect.val(selectedVariant.size).prop('disabled', false);
+                    }
+                } else {
+                    sizeSelect.prop('disabled', true);
+                }
+            });
+
+            // Event listener untuk Add To Cart
+            $('#add-to-cart-form').on('submit', function(e) {
+                e.preventDefault();
+                const productId = $(this).data('product-id'); 
+                const productData = getProductById(productId);
+
+                if (!productData) return;
+
+                const productTitle = productData.name;
+                const productPrice = productData.price;
+
+                let selectedColor = isVariantProduct ? $('#color-select').val() : productData.variants[0].color;
+                let selectedSize = isVariantProduct ? $('#size-select').val() : productData.variants[0].size;
+                
+                if (!selectedColor || !selectedSize || selectedColor === 'Pilih Warna' || selectedSize === 'Pilih Ukuran') {
+                    alert('Mohon pilih Warna dan Ukuran sebelum menambahkan ke keranjang.');
+                    return;
+                }
+
+                const variantId = `${productId}-${selectedColor}-${selectedSize}`;
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const existingItemIndex = cart.findIndex(item => item.variantId === variantId);
+
+                const cartItemName = `${productTitle} (${selectedColor}, ${selectedSize})`; 
+
+                if (existingItemIndex > -1) {
+                    cart[existingItemIndex].quantity += 1;
+                } else {
+                    cart.push({ 
+                        id: productId, 
+                        variantId: variantId,
+                        name: cartItemName, 
+                        price: productPrice, 
+                        quantity: 1,
+                        color: selectedColor,
+                        size: selectedSize,
+                        imageClass: productData.imageClass 
+                    });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                alert(`Produk "${cartItemName}" berhasil ditambahkan ke keranjang!`);
+            });
+
+            if (isVariantProduct) {
+                colorSelectElement.trigger('change');
+            }
+            
+            // Render ulasan dan info stock/sold
+            renderProductReviews(productId);
+            renderStockSoldInfo(product);
+        }
+
+        $(document).ready(function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let productId = urlParams.get('id');
+
+            if (!productId) { productId = 'p7'; } 
+            
+            renderDetailProduct(productId);
+        });
+    </script>
+</body>
+</html>

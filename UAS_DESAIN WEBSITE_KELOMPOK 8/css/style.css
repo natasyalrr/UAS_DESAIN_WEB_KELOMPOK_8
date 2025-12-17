@@ -1,0 +1,180 @@
+/* 1. FONT (Playfair Display & Assistant) */
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
+
+/* 2. SKEMA WARNA (Karamel/Taupe) - Variabel dari User */
+:root {
+    --color-primary: #A67C52;     
+    --color-secondary: #C4A489;   
+    --color-bg: #FDFCF6;         
+    --color-text: #3C3C3C;      
+    --color-dark-grey: #666;
+    --font-serif: 'Playfair Display', serif; 
+    --font-sans: 'Assistant', sans-serif;    
+    --header-height: 70px;
+
+    --bs-link-color: var(--color-primary);
+    --bs-link-hover-color: #8c6844; 
+    --bs-btn-border-radius: 0.375rem; 
+}
+
+/* Dark Mode Overrides (Disesuaikan dengan Nuansa Cokelat Tua/Taupe) */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #3A3029;        
+    --bs-body-color: #FDFCF6;     
+    --bs-border-color: #60554C;   
+    --color-primary: #C4A489;     
+    --color-secondary: #A67C52;   
+    --color-bg: #4A3F36;         
+    --color-text: #FDFCF6;       
+    
+ /* Tambahan agar elemen Dark Mode Bootstrap lainnya juga ikut cokelat */
+    --bs-tertiary-bg: #4A3F36; 
+    --bs-secondary-bg: #5B4E45; 
+}
+
+/* 3. STYLING FONT & WARNA APLIKASI */
+
+body {
+    font-family: var(--font-sans); 
+    color: var(--color-text);
+    background-color: var(--bs-body-bg);
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.6; 
+    font-size: 16px; 
+}
+
+/* Heading dan Branding menggunakan Playfair Display (Serif) */
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: var(--font-serif); 
+}
+.navbar {
+    background-color: #EDE8D0!important; 
+    border-bottom: 1px solid var(--bs-border-color);
+}
+[data-bs-theme="dark"] .navbar {
+    background-color: #2b2b2b !important;
+}
+.navbar-brand {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+    color: var(--color-primary) !important; 
+}
+
+/* Mengganti kelas 'warning' dengan skema warna baru (Karamel) */
+.btn-warning {
+    --bs-btn-color: white; 
+    --bs-btn-bg: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-color: white;
+    --bs-btn-hover-bg: var(--color-secondary); 
+    --bs-btn-hover-border-color: var(--color-secondary);
+    --bs-btn-active-color: white;
+    --bs-btn-active-bg: #8c6844; 
+    --bs-btn-active-border-color: #8c6844;
+}
+
+.btn-outline-warning {
+    --bs-btn-color: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-color: var(--color-bg); 
+    --bs-btn-hover-bg: var(--color-primary);
+    --bs-btn-active-color: var(--color-bg);
+    --bs-btn-active-bg: var(--color-secondary);
+    --bs-btn-active-border-color: var(--color-secondary);
+}
+
+.text-warning {
+    color: var(--color-primary) !important;
+}
+
+.list-group-item.active {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: white !important; 
+}
+
+/* 4. PENYESUAIAN SECTION (Hero & Product Card) */
+.hero-section {
+    height: 450px; 
+    background-image: url('../img/header.jpeg'); 
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); 
+    padding: 80px 0; 
+    display: flex;
+    align-items: center;
+}
+
+.hero-section h1 {
+    font-size: 3.25rem; 
+    font-weight: 700;
+    font-family: var(--font-serif);
+}
+
+.hero-section p.lead {
+    font-size: 1.35rem; 
+}
+
+/* Product Card */
+.product-card {
+    transition: all 0.3s ease;
+    border: 1px solid var(--bs-border-color); 
+    border-radius: var(--bs-btn-border-radius); 
+    background-color: var(--bs-body-bg);
+}
+
+.product-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important; 
+}
+
+.product-image-placeholder {
+    height: 350px; 
+    background-color: var(--color-bg); 
+    background-size: cover;
+    background-position: center;
+    border-top-left-radius: var(--bs-btn-border-radius);
+    border-top-right-radius: var(--bs-btn-border-radius);
+}
+
+.product-card .card-title {
+    font-family: var(--font-sans); 
+    font-size: 1.15rem; 
+}
+
+.product-card .product-price {
+    font-size: 1.3rem; 
+    color: var(--color-primary) !important; 
+    font-family: var(--font-serif); 
+}
+
+/* Styling untuk Footer */
+footer {
+    background-color: #EDE8D0; 
+    color: var(--color-text);
+    border-top: none !important;
+}
+
+footer p, footer a {
+    color: var(--color-text) !important;
+}
+
+/* Tambahkan penyesuaian untuk Dark Mode */
+[data-bs-theme="dark"] footer {
+    background-color: var(--bs-body-bg); 
+    color: var(--bs-body-color) !important;
+}
+[data-bs-theme="dark"] footer p, [data-bs-theme="dark"] footer a {
+    color: var(--bs-body-color) !important;
+}
+
+
+/* Placeholder images (digunakan di semua file HTML yang menampilkan produk) */
+.placeholder-img-rok { background-image: url('../img/rok.jpeg'); }
+.placeholder-img-baju { background-image: url('../img/baju.jpeg'); }
+.placeholder-img-jilbab { background-image: url('../img/hijab.jpeg'); }
+.placeholder-img-celana { background-image: url('../img/celana.jpeg'); }
+.placeholder-img-outer { background-image: url('../img/outer.jpeg'); }
+.placeholder-img-atasan { background-image: url('../img/atasan.jpeg'); }

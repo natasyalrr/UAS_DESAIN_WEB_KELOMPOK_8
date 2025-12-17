@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYNNA - Keamanan Akun</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        [data-bs-theme="dark"] .card {
+            background-color: #343a40;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .security-item {
+            border: 1px solid var(--bs-border-color);
+            border-radius: 0.5rem;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: var(--bs-body-bg);
+        }
+        [data-bs-theme="dark"] .security-item {
+            background-color: #343a40;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body data-bs-theme="light">
+    
+    <nav class="navbar navbar-expand-lg sticky-top bg-body shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">KYNNA</a>
+
+            <div class="d-flex d-lg-none align-items-center gap-2">
+                <button class="btn btn-sm border-0 p-0" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                    <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-sm border-0 p-1 d-none d-lg-block" id="darkModeToggleDesktop" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                        <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+                    </button>
+                    <div id="auth-links"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="display-6 fw-bold mb-4"><i class="bi bi-shield-lock me-2 text-warning"></i>Keamanan Akun</h1>
+        <p class="lead text-muted mb-5">Lindungi akun Anda dengan mengatur password dan autentifikasi keamanan.</p>
+
+        <!-- Ubah Password Section -->
+        <div class="security-item">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-key me-2 text-primary"></i>Ubah Password</h5>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="collapse" data-bs-target="#changePasswordForm">
+                    <i class="bi bi-pencil"></i> Ubah
+                </button>
+            </div>
+            
+            <div id="changePasswordForm" class="collapse mt-3">
+                <form onsubmit="changePassword(event)">
+                    <div class="mb-3">
+                        <label for="old-password" class="form-label">Password Lama</label>
+                        <input type="password" class="form-control" id="old-password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="new-password" class="form-label">Password Baru</label>
+                        <input type="password" class="form-control" id="new-password" required>
+                        <small class="text-muted">Minimal 8 karakter, gunakan kombinasi huruf, angka, dan simbol</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirm-password" class="form-label">Konfirmasi Password Baru</label>
+                        <input type="password" class="form-control" id="confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>Simpan Password Baru
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Autentifikasi Dua Faktor Section -->
+        <div class="security-item">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-phone me-2 text-success"></i>Autentifikasi Dua Faktor (2FA)</h5>
+                <span class="badge bg-danger">Nonaktif</span>
+            </div>
+            <p class="text-muted mb-3">Tambahkan lapisan keamanan ekstra dengan memverifikasi login menggunakan nomor telepon.</p>
+            
+            <button class="btn btn-sm btn-success" data-bs-toggle="collapse" data-bs-target="#enable2FAForm">
+                <i class="bi bi-shield-check me-1"></i>Aktifkan 2FA
+            </button>
+
+            <div id="enable2FAForm" class="collapse mt-3 pt-3 border-top">
+                <div class="mb-3">
+                    <label for="phone-number" class="form-label">Nomor Telepon</label>
+                    <input type="tel" class="form-control" id="phone-number" placeholder="+62 812 3456 7890" required>
+                    <small class="text-muted">Kami akan mengirim kode verifikasi ke nomor ini</small>
+                </div>
+                
+                <button class="btn btn-sm btn-success" onclick="send2FACode()">
+                    <i class="bi bi-send me-1"></i>Kirim Kode Verifikasi
+                </button>
+
+                <div id="verifyCodeForm" class="mt-3" style="display: none;">
+                    <div class="mb-3">
+                        <label for="verification-code" class="form-label">Kode Verifikasi (6 digit)</label>
+                        <input type="text" class="form-control" id="verification-code" placeholder="000000" maxlength="6" required>
+                    </div>
+                    <button class="btn btn-sm btn-success" onclick="verify2FACode()">
+                        <i class="bi bi-check-lg me-1"></i>Verifikasi
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Perangkat yang Terhubung -->
+        <div class="security-item">
+            <h5 class="fw-bold mb-3"><i class="bi bi-laptop me-2 text-info"></i>Perangkat yang Terhubung</h5>
+            
+            <div class="list-group list-group-flush">
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1"><i class="bi bi-laptop"></i> Windows - Chrome</h6>
+                        <small class="text-muted">Jakarta, Indonesia • Terakhir aktif: Hari ini</small>
+                    </div>
+                    <span class="badge bg-success">Aktif</span>
+                </div>
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1"><i class="bi bi-phone"></i> Mobile - Safari</h6>
+                        <small class="text-muted">Jakarta, Indonesia • Terakhir aktif: Kemarin</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Riwayat Login -->
+        <div class="security-item">
+            <h5 class="fw-bold mb-3"><i class="bi bi-clock-history me-2 text-warning"></i>Riwayat Login Terbaru</h5>
+            
+            <div class="list-group list-group-flush">
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Login Sukses</h6>
+                            <small class="text-muted">Windows • Chrome • Jakarta</small>
+                        </div>
+                        <small class="text-muted">16 Des 2025, 10:30</small>
+                    </div>
+                </div>
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Login Sukses</h6>
+                            <small class="text-muted">Mobile • Safari • Jakarta</small>
+                        </div>
+                        <small class="text-muted">15 Des 2025, 14:15</small>
+                    </div>
+                </div>
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="mb-1">Login Gagal</h6>
+                            <small class="text-muted">Unknown Device • Surabaya</small>
+                        </div>
+                        <small class="text-danger">14 Des 2025, 09:45</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="profile.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i>Kembali ke Profil
+            </a>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 mt-5 border-top">
+        <p class="mb-0 small text-muted">&copy; 2024 KYNNA Fashion. Style that Speaks You.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        // Change Password
+        function changePassword(event) {
+            event.preventDefault();
+            const oldPass = $('#old-password').val();
+            const newPass = $('#new-password').val();
+            const confirmPass = $('#confirm-password').val();
+
+            if (newPass !== confirmPass) {
+                alert('Password baru dan konfirmasi tidak cocok!');
+                return;
+            }
+
+            if (newPass.length < 8) {
+                alert('Password minimal 8 karakter!');
+                return;
+            }
+
+            alert('Password berhasil diubah!');
+            document.querySelector('#changePasswordForm form').reset();
+            bootstrap.Collapse.getInstance(document.getElementById('changePasswordForm')).hide();
+        }
+
+        // Send 2FA Code
+        window.send2FACode = function() {
+            const phone = $('#phone-number').val();
+            if (!phone) {
+                alert('Masukkan nomor telepon terlebih dahulu!');
+                return;
+            }
+            alert('Kode verifikasi telah dikirim ke ' + phone);
+            document.getElementById('verifyCodeForm').style.display = 'block';
+        }
+
+        // Verify 2FA Code
+        window.verify2FACode = function() {
+            const code = $('#verification-code').val();
+            if (code.length !== 6) {
+                alert('Kode harus 6 digit!');
+                return;
+            }
+            alert('2FA berhasil diaktifkan! Akun Anda sekarang lebih aman.');
+            bootstrap.Collapse.getInstance(document.getElementById('enable2FAForm')).hide();
+        }
+
+        $(document).ready(function() {
+            if (typeof updateCartCount === 'function') { updateCartCount(); }
+        });
+    </script>
+</body>
+</html>

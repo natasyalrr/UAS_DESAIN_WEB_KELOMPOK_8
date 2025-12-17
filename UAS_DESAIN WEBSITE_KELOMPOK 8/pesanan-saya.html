@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYNNA - Pesanan Saya</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+
+    <style>
+        /* CSS khusus untuk Dark Mode dan tampilan modal */
+        :root[data-bs-theme="dark"] .card {
+            background-color: #343a40; 
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--bs-body-color);
+        }
+        :root[data-bs-theme="dark"] .modal-content {
+            background-color: #343a40; 
+            color: var(--bs-body-color);
+        }
+
+        /* Styling Timeline Pelacakan */
+        .tracking-timeline {
+            border-left: 2px solid var(--bs-warning); 
+            padding-left: 15px;
+            margin-left: 10px; 
+        }
+        .tracking-timeline .d-flex {
+            position: relative;
+        }
+        .tracking-timeline .d-flex::before {
+            content: '';
+            position: absolute;
+            left: -20px; 
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--bs-warning);
+            border: 2px solid var(--bs-body-bg); 
+            z-index: 10;
+        }
+        
+        :root[data-bs-theme="dark"] .tracking-timeline .d-flex::before {
+            border: 2px solid #343a40; 
+        }
+        
+        .tracking-timeline .d-flex.success::before {
+            background-color: var(--bs-success);
+        }
+        /* Style untuk Tab Filter Pesanan */
+        .order-filter-nav {
+            display: flex;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .order-filter-nav .btn {
+            border: 1px solid transparent;
+            margin-right: 10px;
+            flex-shrink: 0;
+            padding: 8px 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .order-filter-nav .btn.active {
+            border-color: var(--bs-warning);
+            background-color: var(--bs-warning);
+            color: #212529;
+            box-shadow: 0 2px 5px rgba(255, 193, 7, 0.3);
+        }
+        /* Style Rating di Modal */
+        #review-rating-order {
+            width: 100% !important; 
+            max-width: 250px;
+            margin-bottom: 15px;
+        }
+        /* Style List Item Review di Modal */
+        .review-item-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        :root[data-bs-theme="dark"] .review-item-card {
+             border-color: #495057;
+        }
+
+        /* Media Upload Styling */
+        .media-upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .media-upload-area:hover {
+            border-color: var(--color-primary);
+            background-color: #f0f0f0;
+        }
+
+        :root[data-bs-theme="dark"] .media-upload-area {
+            background-color: #2d2d2d;
+            border-color: #555;
+        }
+
+        .media-upload-area.dragover {
+            border-color: var(--color-primary);
+            background-color: rgba(166, 124, 82, 0.1);
+        }
+
+        .media-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .media-preview-item {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+
+        .media-preview-item img,
+        .media-preview-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-preview-item .remove-btn {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            border-radius: 50%;
+            background-color: rgba(220, 53, 69, 0.8);
+            border: none;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-preview-item .remove-btn:hover {
+            background-color: rgba(220, 53, 69, 1);
+        }
+
+        .media-icon {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        #media-input {
+            display: none;
+        }
+
+        /* Modal Body Scrollable */
+        #reviewOrderModal .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body data-bs-theme="light">
+    
+<nav class="navbar navbar-expand-lg sticky-top bg-body shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+        
+        <!-- BRAND KYNNA (Kiri) -->
+        <a class="navbar-brand fw-bold" href="index.html">KYNNA</a>
+
+        <!-- MOBILE VIEW: Dark Mode dan Hamburger (Kanan) -->
+        <div class="d-flex d-lg-none align-items-center order-3"> 
+            
+            <button class="btn btn-sm me-3 border-0" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+            </button>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <!-- DESKTOP VIEW: Menu Links (Tengah) -->
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+            </ul>
+
+            <!-- DESKTOP VIEW: Dark Mode (Kanan) -->
+            <div class="d-none d-lg-flex align-items-center">
+                <button class="btn btn-sm me-3 border-0" id="darkModeToggleDesktop" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                    <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <main class="container py-5">
+        <h3 class="mb-4 fw-bold"><i class="bi bi-box-seam-fill me-2 text-warning"></i>Riwayat Pesanan Saya</h3>
+        
+        <div class="order-filter-nav" id="order-filter-tabs">
+            <button class="btn btn-outline-warning active" data-status="Semua">Semua Pesanan</button>
+            <button class="btn btn-outline-warning" data-status="Menunggu Pembayaran">Belum Bayar</button>
+            <button class="btn btn-outline-warning" data-status="Dikemas">Dikemas</button>
+            <button class="btn btn-outline-warning" data-status="Dikirim">Dikirim</button>
+            <button class="btn btn-outline-warning" data-status="Perlu Dinilai">Beri Penilaian</button>
+        </div>
+        
+        <div id="order-history-container">
+            <div class="text-center py-5" id="no-order-message" style="display:none;">
+                <p class="lead text-muted">Anda belum memiliki riwayat pesanan.</p>
+                <a href="produk.html" class="btn btn-warning">Mulai Belanja</a>
+            </div>
+        </div>
+        
+    </main>
+
+    <footer class="text-center py-4 mt-5 border-top">
+        <p class="mb-0 small text-muted">&copy; 2024 KYNNA Fashion. Style that Speaks You.</p>
+        <p class="small"><a href="admin-login.html" class="text-muted text-decoration-none">Admin Login</a></p>
+    </footer>
+
+    <div class="modal fade" id="trackingModal" tabindex="-1" aria-labelledby="trackingModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="trackingModalLabel">Detail Pesanan & Pelacakan <span id="modal-order-id">#00000</span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+                <div class="col-md-6 border-end mb-3 mb-md-0">
+                    <h6 class="fw-bold mb-3 text-warning"><i class="bi bi-truck me-1"></i> Status Pengiriman</h6>
+                    <div id="tracking-timeline-content" class="tracking-timeline"></div>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="fw-bold mb-3 text-success"><i class="bi bi-info-circle me-1"></i> Detail Transaksi</h6>
+                    <ul class="list-group list-group-flush mb-3" id="modal-payment-info"></ul>
+                    <h6 class="fw-bold mt-3 mb-2">Item Pesanan:</h6>
+                    <ul class="list-group list-group-flush small" id="modal-items-list"></ul>
+                    <h5 class="mt-3 fw-bold d-flex justify-content-between">
+                        Total Bayar: <span class="text-warning" id="modal-grand-total">Rp0</span>
+                    </h5>
+                </div>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <p class="text-muted small mb-0">Terima kasih atas pembelian Anda di KYNNA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="reviewOrderModal" tabindex="-1" aria-labelledby="reviewOrderModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="reviewOrderModalLabel">Beri Penilaian Pesanan <span id="review-modal-order-id">#00000</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="review-order-form">
+                    <div class="modal-body">
+                        <input type="hidden" id="review-order-target-id" value=""> 
+
+                        <p class="mb-3">Penilaian ini akan berlaku untuk semua produk dalam pesanan ini.</p>
+
+                        <h6 class="fw-bold mb-2">Produk dalam Pesanan:</h6>
+                        <div id="review-modal-items-list">
+                            </div>
+                        
+                        <div class="mt-4">
+                            <label for="review-rating-order" class="form-label fw-semibold">Penilaian Keseluruhan:</label>
+                            <select id="review-rating-order" class="form-select" required>
+                                <option value="">-- Pilih Rating --</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Sangat Bagus</option>
+                                <option value="4">⭐⭐⭐⭐ Bagus</option>
+                                <option value="3">⭐⭐⭐ Cukup</option>
+                                <option value="2">⭐⭐ Kurang</option>
+                                <option value="1">⭐ Buruk</option>
+                            </select>
+
+                            <label for="review-text-order" class="form-label fw-semibold mt-3">Komentar Pesanan (Opsional):</label>
+                            <textarea id="review-text-order" class="form-control" placeholder="Tuliskan ulasan Anda tentang layanan, pengemasan, atau pengiriman..." rows="3"></textarea>
+                        </div>
+
+                        <!-- MEDIA UPLOAD SECTION -->
+                        <div class="mt-4">
+                            <label class="form-label fw-semibold">Tambahkan Foto/Video (Opsional)</label>
+                            <input type="file" id="media-input" multiple accept="image/*,video/*">
+                            
+                            <div class="media-upload-area" onclick="$('#media-input').click()">
+                                <div class="media-icon">
+                                    <i class="bi bi-cloud-arrow-up"></i>
+                                </div>
+                                <p class="mb-1 fw-semibold">Klik untuk upload atau drag & drop</p>
+                                <p class="small text-muted">Format: JPG, PNG, MP4, WebM (Max 5 file, 10MB per file)</p>
+                            </div>
+
+                            <!-- PREVIEW MEDIA -->
+                            <div class="media-preview" id="media-preview"></div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-warning fw-bold">Kirim Penilaian</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> 
+    <script src="js/script.js"></script> 
+
+    <script>
+        // Catatan: Fungsi formatRupiah() diasumsikan ada di 'js/script.js'
+
+        // ===== MEDIA UPLOAD HANDLING =====
+        let selectedMedia = [];
+
+        const mediaInput = document.getElementById('media-input');
+        const mediaUploadArea = document.querySelector('.media-upload-area');
+        const mediaPreview = document.getElementById('media-preview');
+
+        // Click upload
+        mediaInput.addEventListener('change', handleMediaSelect);
+
+        // Drag & drop
+        mediaUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            mediaUploadArea.classList.add('dragover');
+        });
+
+        mediaUploadArea.addEventListener('dragleave', () => {
+            mediaUploadArea.classList.remove('dragover');
+        });
+
+        mediaUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            mediaUploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        function handleMediaSelect(e) {
+            handleFiles(e.target.files);
+        }
+
+        function handleFiles(files) {
+            if (selectedMedia.length + files.length > 5) {
+                alert('Maksimal 5 file media');
+                return;
+            }
+
+            for (let file of files) {
+                if (file.size > 10 * 1024 * 1024) {
+                    alert(`File ${file.name} terlalu besar (Max 10MB)`);
+                    continue;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    selectedMedia.push({
+                        name: file.name,
+                        type: file.type,
+                        data: e.target.result
+                    });
+                    renderMediaPreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function renderMediaPreview() {
+            mediaPreview.innerHTML = '';
+            selectedMedia.forEach((media, index) => {
+                const isVideo = media.type.startsWith('video');
+                const preview = document.createElement('div');
+                preview.className = 'media-preview-item';
+                preview.innerHTML = `
+                    ${isVideo ? `<video src="${media.data}"></video>` : `<img src="${media.data}" alt="${media.name}">`}
+                    <button type="button" class="remove-btn" onclick="removeMedia(${index})">
+                        <i class="bi bi-x"></i>
+                    </button>
+                `;
+                mediaPreview.appendChild(preview);
+            });
+        }
+
+        function removeMedia(index) {
+            selectedMedia.splice(index, 1);
+            renderMediaPreview();
+        }
+
+        // ===== ORIGINAL FUNCTIONS =====
+
+        function getTrackingSteps(orderId, status) {
+            const steps = [
+                { time: '10:00', date: '2024-12-09', desc: 'Pesanan Dibuat, Menunggu Pembayaran' },
+            ];
+            
+            if (status !== 'Menunggu Pembayaran') {
+                steps.push({ time: '12:30', date: '2024-12-09', desc: 'Pembayaran Diterima' });
+                steps.push({ time: '14:00', date: '2024-12-09', desc: 'Pesanan Diproses & Dikemas' });
+                steps.push({ time: '16:00', date: '2024-12-09', desc: 'Diserahkan ke Kurir (J&T Express)' });
+            }
+
+            if (status === 'Dikirim' || status === 'Perlu Dinilai' || status === 'Sudah Dinilai') {
+                 steps.push({ time: '09:00', date: '2024-12-10', desc: 'Dalam Perjalanan ke Hub Lokal' });
+                 
+                 if (status === 'Dikirim') {
+                      steps.push({ time: '14:00', date: '2024-12-10', desc: 'Tiba di Kota Tujuan' });
+                 }
+                 
+                 if (status === 'Perlu Dinilai' || status === 'Sudah Dinilai') {
+                      steps.push({ time: '10:00', date: '2024-12-11', desc: 'Pesanan Telah Diterima' });
+                 }
+
+            }
+            
+            if (status === 'Sudah Dinilai') {
+                steps.push({ time: '11:00', date: '2024-12-11', desc: 'Penilaian (Review) Berhasil Dikirim' });
+            }
+            
+            return steps.reverse(); 
+        }
+
+        function renderTrackingModal(orderId) {
+            const orderHistory = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+            const order = orderHistory.find(o => o.orderId == orderId); 
+
+            if (!order) {
+                alert('Detail pesanan tidak ditemukan.');
+                return;
+            }
+
+            $('#modal-order-id').text(`#${order.orderId}`);
+            $('#modal-grand-total').text(formatRupiah(order.grandTotal));
+
+            const badgeStatus = order.status === 'Sudah Dinilai' ? 'bg-success' : (order.status === 'Menunggu Pembayaran' ? 'bg-danger' : 'bg-warning text-dark');
+            
+            let paymentInfoHtml = `
+                <li class="list-group-item d-flex justify-content-between small px-0">
+                    <span>Status:</span> <span class="badge ${badgeStatus}">${order.status}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between small px-0">
+                    <span>Tanggal Pesan:</span> <span>${order.date}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between small px-0">
+                    <span>Metode Bayar:</span> <span>${order.paymentMethod}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between small px-0">
+                    <span>Kurir:</span> <span>${order.shippingMethod}</span>
+                </li>
+                <li class="list-group-item small px-0">
+                    <span>Alamat:</span> <p class="mb-0 text-muted">${order.shippingAddress}</p>
+                </li>
+            `;
+            $('#modal-payment-info').html(paymentInfoHtml);
+            
+            let itemsListHtml = '';
+            order.items.forEach(item => {
+                itemsListHtml += `
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>${item.name} (x${item.quantity})</span>
+                        <span class="fw-semibold">${formatRupiah(item.price * item.quantity)}</span>
+                    </li>
+                `;
+            });
+            $('#modal-items-list').html(itemsListHtml);
+
+            const trackingSteps = getTrackingSteps(order.orderId, order.status);
+            let timelineHtml = '';
+            trackingSteps.forEach((step, index) => {
+                const isLast = index === 0; 
+                const successClass = (order.status === 'Sudah Dinilai' && isLast) ? 'success' : '';
+                
+                timelineHtml += `
+                    <div class="d-flex pb-3 ${successClass}">
+                        <div>
+                            <p class="mb-0 fw-semibold">${step.desc}</p>
+                            <span class="badge text-muted">${step.date} ${step.time}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#tracking-timeline-content').html(timelineHtml);
+
+            const trackingModal = new bootstrap.Modal(document.getElementById('trackingModal'));
+            trackingModal.show();
+        }
+
+        function openReviewModalOrder(orderId) {
+            const orderHistory = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+            const order = orderHistory.find(o => o.orderId == orderId); 
+
+            if (!order || order.status !== 'Perlu Dinilai') {
+                alert('Pesanan tidak valid atau sudah dinilai.');
+                return;
+            }
+
+            $('#review-modal-order-id').text(`#${order.orderId}`);
+            $('#review-order-target-id').val(orderId);
+            
+            let reviewItemsHtml = '';
+            order.items.forEach(item => {
+                reviewItemsHtml += `
+                    <div class="review-item-card small">
+                        <p class="fw-semibold mb-1">${item.name} (x${item.quantity})</p>
+                        <p class="text-muted mb-0">Penilaian akan berlaku untuk semua produk ini.</p>
+                    </div>
+                `;
+            });
+            $('#review-modal-items-list').html(reviewItemsHtml);
+
+            $('#review-order-form')[0].reset();
+            selectedMedia = [];
+            mediaPreview.innerHTML = '';
+            mediaInput.value = '';
+            
+            const reviewModal = new bootstrap.Modal(document.getElementById('reviewOrderModal'));
+            reviewModal.show();
+        }
+
+        function submitOrderReview(event) {
+            event.preventDefault();
+
+            const orderId = $('#review-order-target-id').val();
+            const rating = parseFloat($('#review-rating-order').val());
+            const comment = $('#review-text-order').val().trim();
+
+            if (!rating) {
+                alert("Mohon pilih Penilaian Keseluruhan (Rating).");
+                return;
+            }
+
+            let orderHistory = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+            const orderIndex = orderHistory.findIndex(o => o.orderId == orderId);
+            
+            if (orderIndex !== -1) {
+                orderHistory[orderIndex].status = 'Sudah Dinilai'; 
+                orderHistory[orderIndex].review = { 
+                    rating, 
+                    comment, 
+                    date: new Date().toISOString().slice(0, 10),
+                    mediaCount: selectedMedia.length
+                };
+                
+                localStorage.setItem('orderHistory', JSON.stringify(orderHistory));
+            }
+
+            const reviewModal = bootstrap.Modal.getInstance(document.getElementById('reviewOrderModal'));
+            reviewModal.hide();
+
+            const activeTab = $('#order-filter-tabs .active').data('status');
+            renderOrderHistory(activeTab); 
+
+            alert(`Terima kasih! Penilaian untuk Pesanan #${orderId} (Rating: ${rating}, ${selectedMedia.length} media) berhasil dikirim.`);
+        }
+
+        function renderOrderHistory(filterStatus = 'Semua') {
+            const rawOrderHistory = JSON.parse(localStorage.getItem('orderHistory') || '[]');
+            const container = $('#order-history-container');
+            container.empty();
+
+            let orderHistory = rawOrderHistory.slice().reverse();
+            
+            if (filterStatus !== 'Semua') {
+                if (filterStatus === 'Perlu Dinilai') {
+                    orderHistory = orderHistory.filter(order => order.status === 'Perlu Dinilai');
+                } else {
+                    orderHistory = orderHistory.filter(order => order.status === filterStatus);
+                }
+            }
+
+            if (orderHistory.length === 0 && rawOrderHistory.length === 0) {
+                $('#no-order-message').show();
+                return;
+            }
+            if (orderHistory.length === 0 && rawOrderHistory.length > 0) {
+                $('#no-order-message').hide();
+                container.html('<div class="text-center py-5"><p class="lead text-muted">Tidak ada pesanan dengan status ini.</p></div>');
+                return;
+            }
+            
+            $('#no-order-message').hide();
+            
+            orderHistory.forEach(order => {
+                let itemHtml = '';
+                let totalItems = 0;
+                
+                order.items.slice(0, 2).forEach(item => {
+                    itemHtml += `<p class="mb-0 small text-muted text-truncate" title="${item.name}">${item.name} (x${item.quantity})</p>`;
+                    totalItems += item.quantity;
+                });
+
+                let statusBadge;
+                let actionButton = '';
+                
+                if (order.status === 'Menunggu Pembayaran') {
+                    statusBadge = 'bg-danger';
+                    actionButton = `<button class="btn btn-sm btn-warning w-100 mt-2">BAYAR SEKARANG</button>`; 
+                } else if (order.status === 'Perlu Dinilai') {
+                    statusBadge = 'bg-primary'; 
+                    actionButton = `<button class="btn btn-sm btn-success w-100 mt-2" onclick="openReviewModalOrder('${order.orderId}')">BERI PENILAIAN</button>`;
+                } else if (order.status === 'Sudah Dinilai') {
+                    statusBadge = 'bg-success';
+                    actionButton = `<button class="btn btn-sm btn-outline-success w-100 mt-2" disabled>Penilaian Diterima</button>`;
+                } else {
+                    statusBadge = 'bg-warning text-dark';
+                    actionButton = `<button class="btn btn-sm btn-outline-warning w-100 mt-2" onclick="renderTrackingModal('${order.orderId}')">LACAK PESANAN</button>`;
+                }
+
+                let displayStatus = order.status;
+                if (order.status === 'Menunggu Pembayaran') displayStatus = 'Belum Bayar';
+                if (order.status === 'Perlu Dinilai') displayStatus = 'Beri Penilaian';
+
+                const orderCard = `
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">Pesanan #${order.orderId}</span>
+                            <span class="badge ${statusBadge}">${displayStatus}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-7">
+                                    <h6 class="mb-2">Produk (${totalItems} item):</h6>
+                                    ${itemHtml}
+                                    ${order.items.length > 2 ? `<p class="small text-muted mt-1 mb-0">+ ${order.items.length - 2} produk lainnya</p>` : ''}
+                                </div>
+                                <div class="col-md-5 border-start">
+                                    <p class="mb-1 small">Tanggal: ${order.date}</p>
+                                    <p class="mb-1 small">Metode: ${order.paymentMethod}</p>
+                                    <p class="mb-1 small">Kurir: ${order.shippingMethod}</p>
+                                    <p class="mb-1 small">Penerima: ${order.receiverName}</p>
+                                    <h5 class="mt-2">Total: <span class="text-warning fw-bold">${formatRupiah(order.grandTotal)}</span></h5>
+                                    
+                                    <div class="row gx-2">
+                                        <div class="col-8">
+                                            ${actionButton}
+                                        </div>
+                                        <div class="col-4">
+                                            <button class="btn btn-sm btn-outline-secondary w-100 mt-2" onclick="renderTrackingModal('${order.orderId}')">Detail</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.append(orderCard);
+            });
+        }
+
+        $(document).ready(function() {
+            updateCartCount(); 
+            
+            let storedOrders = [
+                 {
+                      orderId: 'KYNNA-001',
+                      date: '2024-12-09',
+                      receiverName: 'User KYNNA',
+                      shippingAddress: 'Jl. Contoh Alamat No. 10',
+                      paymentMethod: 'Transfer Bank',
+                      shippingMethod: 'JNE Reguler',
+                      grandTotal: 350000,
+                      status: 'Menunggu Pembayaran',
+                      items: [
+                          { name: 'Kemeja Linen Premium (M)', quantity: 1, price: 300000, imageClass: 'placeholder-img-baju' },
+                          { name: 'Aksesoris Kalung Emas', quantity: 1, price: 50000, imageClass: 'placeholder-img-aksesoris' }
+                      ]
+                  },
+                {
+                      orderId: 'KYNNA-002',
+                      date: '2024-12-08',
+                      receiverName: 'Rina S.',
+                      shippingAddress: 'Jl. Merdeka No. 10, Jakarta Pusat',
+                      paymentMethod: 'Transfer Bank',
+                      shippingMethod: 'J&T Express',
+                      grandTotal: 500000,
+                      status: 'Dikemas', 
+                      items: [
+                          { name: 'Dress Elegan', quantity: 1, price: 400000, imageClass: 'placeholder-img-dress' },
+                          { name: 'Basic Jilbab Voal (Black)', quantity: 2, price: 50000, imageClass: 'placeholder-img-jilbab' }
+                      ]
+                  },
+                {
+                    orderId: 'KYNNA-005',
+                    date: '2024-12-07',
+                    receiverName: 'Budi T.',
+                    shippingAddress: 'Jl. Pemuda No. 22, Surabaya',
+                    paymentMethod: 'Kartu Kredit',
+                    shippingMethod: 'SiCepat Best',
+                    grandTotal: 120000,
+                    status: 'Dikirim',
+                    items: [
+                        { name: 'Oversize T-Shirt White (L)', quantity: 1, price: 120000, imageClass: 'placeholder-img-baju' }
+                    ]
+                },
+                {
+                    orderId: 'KYNNA-004',
+                    date: '2024-12-05',
+                    receiverName: 'Rina S.',
+                    shippingAddress: 'Jl. Merdeka No. 10, Jakarta Pusat',
+                    paymentMethod: 'Transfer Bank',
+                    shippingMethod: 'JNE Reguler',
+                    grandTotal: 500000,
+                    status: 'Perlu Dinilai',
+                    items: [
+                        { name: 'Blouse Katun Premium', quantity: 1, price: 350000, imageClass: 'placeholder-img-baju' },
+                        { name: 'Celana Kulot Jeans', quantity: 1, price: 150000, imageClass: 'placeholder-img-celana' }
+                    ]
+                },
+                {
+                    orderId: 'KYNNA-006',
+                    date: '2024-12-04',
+                    receiverName: 'Ayu L.',
+                    shippingAddress: 'Komplek Harapan Indah Blok C',
+                    paymentMethod: 'E-Wallet',
+                    shippingMethod: 'J&T Express',
+                    grandTotal: 100000,
+                    status: 'Perlu Dinilai',
+                    items: [
+                        { name: 'Tas Selempang Mini', quantity: 1, price: 100000, imageClass: 'placeholder-img-tas' }
+                    ]
+                },
+                {
+                    orderId: 'KYNNA-003',
+                    date: '2024-12-01',
+                    receiverName: 'Budi A.',
+                    shippingAddress: 'Jl. Ahmad Yani No. 5, Bandung',
+                    paymentMethod: 'Kartu Kredit',
+                    shippingMethod: 'SiCepat Best',
+                    grandTotal: 220000,
+                    status: 'Sudah Dinilai',
+                    items: [
+                        { name: 'Oversize T-Shirt White (L)', quantity: 1, price: 120000, imageClass: 'placeholder-img-baju' },
+                        { name: 'Denim Wide Leg Pants (All Size)', quantity: 1, price: 100000, imageClass: 'placeholder-img-celana' }
+                    ],
+                    review: { rating: 5, comment: 'Puas banget sama kecepatan pengiriman dan kualitas barangnya!', date: '2024-12-02' }
+                }
+            ];
+            
+            localStorage.setItem('orderHistory', JSON.stringify(storedOrders));
+
+            renderOrderHistory('Semua');
+
+            $('#order-filter-tabs .btn').on('click', function() {
+                $('#order-filter-tabs .btn').removeClass('active');
+                $(this).addClass('active');
+                const status = $(this).data('status');
+                renderOrderHistory(status);
+            });
+
+            $('#review-order-form').on('submit', submitOrderReview);
+        });
+    </script>
+</body>
+</html>

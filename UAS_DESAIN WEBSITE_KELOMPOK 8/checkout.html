@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYNNA - Checkout (Pengiriman)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+    <style>
+        /* --- DARK MODE & CHECKOUT STYLING --- */
+        .step-item {
+            position: relative;
+        }
+        .step-icon {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            color: #6c757d;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+        }
+        .step-item.active .step-icon {
+            background-color: var(--bs-warning);
+            color: var(--bs-body-color); 
+            box-shadow: 0 0 0 5px rgba(255, 193, 7, 0.5);
+        }
+        .step-item.active p {
+            color: var(--bs-warning);
+        }
+        
+        /* DARK MODE OVERRIDE */
+        :root[data-bs-theme="dark"] .card {
+            background-color: #343a40; 
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--bs-body-color);
+        }
+        :root[data-bs-theme="dark"] .form-control {
+            background-color: #212529;
+            border-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        :root[data-bs-theme="dark"] .list-group-item {
+            background-color: var(--bs-body-bg); 
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--bs-body-color);
+        }
+        :root[data-bs-theme="dark"] .step-icon {
+            background-color: #495057; /* Warna default ikon di Dark Mode */
+        }
+        :root[data-bs-theme="dark"] .step-item.active .step-icon {
+            color: black; /* Memastikan ikon aktif tetap terlihat jelas di latar kuning warning */
+        }
+    </style>
+</head>
+<body data-bs-theme="light">
+    
+    <nav class="navbar navbar-expand-lg sticky-top bg-body shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">KYNNA</a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="display-6 fw-bold mb-5 text-center">Checkout KYNNA</h1>
+
+        <div class="row mb-5 text-center">
+            <div class="col-4 step-item active">
+                <span class="step-icon"><i class="bi bi-box-seam fs-3"></i></span>
+                <p class="mb-0 small fw-bold">1. Pengiriman</p>
+            </div>
+            <div class="col-4 step-item">
+                <span class="step-icon"><i class="bi bi-credit-card fs-3"></i></span>
+                <p class="mb-0 small">2. Pembayaran</p>
+            </div>
+            <div class="col-4 step-item">
+                <span class="step-icon"><i class="bi bi-check-circle fs-3"></i></span>
+                <p class="mb-0 small">3. Selesai</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card p-4 shadow-sm mb-4">
+                    <h5 class="fw-bold mb-3">Informasi Pengiriman</h5>
+                    <form id="shipping-form">
+                        <div class="mb-3">
+                            <label for="receiver-name" class="form-label">Nama Penerima</label>
+                            <input type="text" class="form-control" id="receiver-name" required value="Pengguna KYNNA">
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Alamat Lengkap</label>
+                            <textarea class="form-control" id="address" rows="3" required>Jl. Anggrek No. 12, Kel. Sentosa, Kec. Indah, Kota Makmur, 12345</textarea>
+                        </div>
+
+                        <h5 class="fw-bold my-4">Pilih Jasa Pengiriman</h5>
+                        <div class="list-group">
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <input class="form-check-input me-3 shipping-radio" type="radio" name="shipping" data-name="J&T Express Reg" data-cost="20000" checked required>
+                                    <span>J&T Express Reguler (3-5 hari)</span>
+                                </div>
+                                <span class="fw-bold text-warning" data-cost-display>Rp20.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <input class="form-check-input me-3 shipping-radio" type="radio" name="shipping" data-name="SiCepat Best" data-cost="35000">
+                                    <span>SiCepat Best (1-2 hari)</span>
+                                </div>
+                                <span class="fw-bold text-warning" data-cost-display>Rp35.000</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <input class="form-check-input me-3 shipping-radio" type="radio" name="shipping" data-name="POS Indonesia Kilat" data-cost="15000">
+                                    <span>POS Indonesia Kilat (4-7 hari)</span>
+                                </div>
+                                <span class="fw-bold text-warning" data-cost-display>Rp15.000</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-warning btn-lg fw-bold w-100 mt-4">Lanjutkan ke Pembayaran <i class="bi bi-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card p-4 shadow-sm">
+                    <h5 class="fw-bold">Ringkasan Pesanan</h5>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal Produk:</span>
+                        <span class="fw-bold" id="subtotal-display">Rp0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="text-muted">Biaya Pengiriman:</span>
+                        <span class="fw-bold text-warning" id="shipping-cost-display">Akan dihitung</span>
+                    </div>
+                    <p class="small text-muted mb-0">Anda akan melihat Total Pembayaran setelah memilih jasa kirim.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 mt-5 border-top">
+        <p class="mb-0 small text-muted">&copy; 2024 KYNNA Fashion. Style that Speaks You.</p>
+        <p class="small"><a href="admin-login.html" class="text-muted text-decoration-none">Admin Login</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> 
+    <script src="js/script.js"></script> 
+
+    <script>
+        // Fungsi untuk mengupdate tampilan ringkasan saat memilih pengiriman
+        function updateSummary() {
+            const subtotal = calculateTotal();
+            $('#subtotal-display').text(formatRupiah(subtotal));
+
+            const selectedShippingRadio = $('input[name="shipping"]:checked');
+            if (selectedShippingRadio.length) {
+                const shippingCost = parseInt(selectedShippingRadio.data('cost'));
+                // Update tampilan biaya kirim dengan warna success saat sudah dipilih
+                $('#shipping-cost-display').text(formatRupiah(shippingCost)).removeClass('text-warning').addClass('text-success');
+            } else {
+                 // Reset jika belum ada yang dipilih (hanya terjadi saat load jika checked dihapus)
+                 $('#shipping-cost-display').text('Akan dihitung').removeClass('text-success').addClass('text-warning');
+            }
+        }
+        
+        $(document).ready(function() {
+            // Cek subtotal saat load
+            const subtotal = calculateTotal(); 
+            if (subtotal === 0) {
+                 alert('Keranjang Anda kosong. Silakan kembali ke halaman produk.');
+                 window.location.href = 'keranjang.html';
+                 return;
+            }
+
+            // Inisialisasi tampilan ringkasan
+            updateSummary();
+            
+            // Event listener untuk pilihan pengiriman
+            $('input[name="shipping"]').on('change', function() {
+                updateSummary();
+            });
+
+            // Event listener saat form disubmit
+            $('#shipping-form').on('submit', function(e) {
+                e.preventDefault();
+                const selectedShippingRadio = $('input[name="shipping"]:checked');
+                
+                if (selectedShippingRadio.length === 0) {
+                     alert('Mohon pilih jasa pengiriman terlebih dahulu.');
+                     return;
+                }
+                
+                const shippingCost = parseInt(selectedShippingRadio.data('cost'));
+                const shippingMethod = selectedShippingRadio.data('name');
+
+                // Simpan data checkout ke localStorage
+                localStorage.setItem('shippingCost', shippingCost);
+                localStorage.setItem('shippingMethod', shippingMethod);
+                localStorage.setItem('shippingAddress', $('#address').val());
+                localStorage.setItem('receiverName', $('#receiver-name').val());
+                
+                // Redirect ke halaman pembayaran
+                window.location.href = 'pembayaran.html'; 
+            });
+        });
+    </script>
+</body>
+</html>

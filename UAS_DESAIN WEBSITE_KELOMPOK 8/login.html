@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYNNA - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+    <style>
+        /* DARK MODE OVERRIDE untuk Card Login */
+        :root[data-bs-theme="dark"] .card {
+            background-color: #343a40; /* Warna Card di Dark Mode */
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--bs-body-color);
+        }
+    </style>
+</head>
+<body data-bs-theme="light">
+    
+    <nav class="navbar navbar-expand-lg sticky-top bg-body shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">KYNNA</a>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <h1 class="mb-4 text-center fw-bold">Login Pelanggan</h1>
+                <div class="card p-4 shadow-lg">
+                    <p class="text-muted text-center small mb-4">Gunakan email apa pun untuk simulasi Login.</p>
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" value="natasya@gmail.com" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" value="123456" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 fw-bold">Login</button>
+                    </form>
+                    <p class="text-center mt-3">Belum punya akun? <a href="#" onclick="alert('Simulasi pendaftaran berhasil! Silakan Login.')" class="text-warning">Daftar di sini</a></p>
+                    <a href="index.html" class="text-center mt-3 small text-muted">Kembali ke Beranda</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 mt-5 border-top">
+        <p class="mb-0 small text-muted">&copy; 2024 KYNNA Fashion. Style that Speaks You.</p>
+        <p class="small"><a href="admin-login.html" class="text-muted text-decoration-none">Admin Login</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script> 
+    <script src="js/script.js"></script> 
+
+    <script>
+        $(document).ready(function() {
+            // Panggil fungsi untuk inisialisasi Dark Mode dari script.js
+            if (typeof initThemeAndAuth === 'function') { initThemeAndAuth(); }
+             
+            // Cek apakah ada keranjang sebelum login
+            const cartBeforeLogin = localStorage.getItem('cartBeforeLogin');
+
+            $('#login-form').on('submit', function(e) {
+                e.preventDefault();
+                
+                const enteredEmail = $('#email').val(); // <-- Ambil email yang diinput
+
+                // --- SIMULASI LOGIN SUKSES ---
+                localStorage.setItem('isLoggedIn', 'true');
+                // BARIS KUNCI: Simpan email lengkap ke LocalStorage
+                localStorage.setItem('userEmail', enteredEmail); 
+                // Kunci 'username' ini sekarang TIDAK DIPERLUKAN LAGI, tapi dihapus agar tidak mengganggu
+                localStorage.removeItem('username'); 
+                
+                // Restore cart jika ada dan hapus flag cartBeforeLogin
+                if (cartBeforeLogin) {
+                    localStorage.setItem('cart', cartBeforeLogin);
+                    localStorage.removeItem('cartBeforeLogin');
+                    // updateCartCount() diasumsikan ada di script.js
+                    if (typeof updateCartCount === 'function') { updateCartCount(); }
+                    alert('Login berhasil! Anda akan diarahkan ke Keranjang untuk Checkout.');
+                    window.location.href = 'keranjang.html';
+                } else {
+                    // updateCartCount() diasumsikan ada di script.js
+                    if (typeof updateCartCount === 'function') { updateCartCount(); }
+                    alert('Login berhasil! Selamat datang kembali.');
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

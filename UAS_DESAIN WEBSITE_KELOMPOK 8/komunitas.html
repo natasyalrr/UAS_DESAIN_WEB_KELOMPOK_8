@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYNNA - Komunitas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .user-card {
+            border: 1px solid var(--bs-border-color);
+            border-radius: 0.5rem;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background-color: var(--bs-body-bg);
+        }
+        .user-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            object-fit: cover;
+            border: 3px solid var(--color-primary);
+        }
+        .follow-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .follower-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .follower-item:last-child {
+            border-bottom: none;
+        }
+        .follower-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+            border: 2px solid var(--color-primary);
+        }
+        .follower-info {
+            flex: 1;
+        }
+        .follower-info h6 {
+            margin-bottom: 3px;
+        }
+        .follower-info p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--bs-secondary-color);
+        }
+        [data-bs-theme="dark"] .user-card {
+            background-color: #343a40;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        [data-bs-theme="dark"] .card {
+            background-color: #343a40;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body data-bs-theme="light">
+    
+    <nav class="navbar navbar-expand-lg sticky-top bg-body shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">KYNNA</a>
+
+            <div class="d-flex d-lg-none align-items-center gap-2"> 
+                <a href="#" class="nav-link p-0 me-3" data-bs-toggle="modal" data-bs-target="#searchModal">
+                    <i class="bi bi-search fs-5"></i>
+                </a>
+                <button class="btn btn-sm me-3 border-0 p-0" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                    <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+
+                <form class="d-none d-lg-flex me-3" role="search">
+                    <div class="input-group input-group-sm">
+                        <input class="form-control border-end-0" type="search" placeholder="Cari User..." aria-label="Search" style="max-width: 180px;">
+                        <button class="btn btn-outline-secondary border-start-0" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-sm border-0 p-1 d-none d-lg-block" id="darkModeToggleDesktop" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                        <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+                    </button>
+                    <div id="auth-links"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="mb-4 display-5 fw-bold"><i class="bi bi-people-fill me-2 text-warning"></i>Jejaring Komunitas KYNNA</h1>
+        <p class="lead text-muted mb-5">Terhubung dengan sesama pecinta fashion, bagikan gaya, dan temukan inspirasi bersama komunitas KYNNA!</p>
+
+        <!-- Recommended Users Section -->
+        <section class="mb-5">
+            <h3 class="fw-bold mb-4">👥 User yang Mungkin Anda Kenal</h3>
+            <div class="row g-4" id="recommended-users">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- My Network Section -->
+        <section class="mb-5">
+            <h3 class="fw-bold mb-4">🔗 Jaringan Saya</h3>
+            
+            <ul class="nav nav-tabs mb-4" id="networkTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="following-tab" data-bs-toggle="tab" data-bs-target="#following" type="button" role="tab" aria-controls="following" aria-selected="true">
+                        Following (<span id="following-count">0</span>)
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="followers-tab" data-bs-toggle="tab" data-bs-target="#followers" type="button" role="tab" aria-controls="followers" aria-selected="false">
+                        Followers (<span id="followers-count">0</span>)
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="networkTabContent">
+                <!-- Following Tab -->
+                <div class="tab-pane fade show active" id="following" role="tabpanel" aria-labelledby="following-tab">
+                    <div class="card p-4">
+                        <div id="following-list">
+                            <!-- Diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Followers Tab -->
+                <div class="tab-pane fade" id="followers" role="tabpanel" aria-labelledby="followers-tab">
+                    <div class="card p-4">
+                        <div id="followers-list">
+                            <!-- Diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Reviews Section -->
+        <section class="mb-5">
+            <h3 class="fw-bold mb-4">⭐ Review Produk dari Komunitas</h3>
+            <div class="row g-4" id="reviews-feed">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Chat Modal -->
+    <div class="modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="chatModalLabel"><i class="bi bi-chat-dots-fill me-2"></i>Chat</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="chat-modal-body"></div>
+                <div class="modal-footer">
+                    <form onsubmit="sendChat(event)" class="w-100 d-flex gap-2">
+                        <input type="text" id="chat-input-message" class="form-control form-control-sm" placeholder="Tulis pesan...">
+                        <button type="submit" class="btn btn-warning btn-sm">Kirim</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5 border-top">
+        <p class="mb-0 small text-muted">&copy; 2024 KYNNA Fashion. Style that Speaks You.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        // Data dummy untuk komunitas
+        const COMMUNITY_USERS = [
+            { id: 1, name: 'Ayu Lestari', avatar: 'https://picsum.photos/80/80?random=1', style: 'Casual Chic', followers: 234 },
+            { id: 2, name: 'Siti Nurhaliza', avatar: 'https://picsum.photos/80/80?random=2', style: 'Minimalis', followers: 567 },
+            { id: 3, name: 'Dina Kusuma', avatar: 'https://picsum.photos/80/80?random=3', style: 'Vintage', followers: 345 },
+            { id: 4, name: 'Rani Wijaya', avatar: 'https://picsum.photos/80/80?random=4', style: 'Modern Formal', followers: 456 },
+            { id: 5, name: 'Lisa Manobal', avatar: 'https://picsum.photos/80/80?random=5', style: 'Trendy', followers: 789 },
+            { id: 6, name: 'Emma Wilson', avatar: 'https://picsum.photos/80/80?random=6', style: 'Elegant', followers: 612 },
+        ];
+
+        // Data dummy untuk review produk
+        const PRODUCT_REVIEWS = [
+            {
+                user: 'Ayu Lestari',
+                avatar: 'https://picsum.photos/80/80?random=1',
+                productId: 'p1',
+                productName: 'Premium Plisket Skirt',
+                productImage: 'https://picsum.photos/200/200?random=1',
+                rating: 5,
+                comment: 'Rok ini kualitasnya luar biasa! Bahannya tebal dan jahitannya rapi. Sangat cocok untuk acara formal.',
+                date: '5 hari lalu',
+                likes: 45
+            },
+            {
+                user: 'Siti Nurhaliza',
+                avatar: 'https://picsum.photos/80/80?random=2',
+                productId: 'p2',
+                productName: 'Oversize T-Shirt White',
+                productImage: 'https://picsum.photos/200/200?random=2',
+                rating: 4.5,
+                comment: 'Kaos ini jadi favorit saya! Modelnya oversized jadi nyaman, bahannya soft dan breathable.',
+                date: '1 minggu lalu',
+                likes: 62
+            },
+            {
+                user: 'Dina Kusuma',
+                avatar: 'https://picsum.photos/80/80?random=3',
+                productId: 'p5',
+                productName: 'Cardigan Rajut Oversize',
+                productImage: 'https://picsum.photos/200/200?random=5',
+                rating: 5,
+                comment: 'Cardigan ini sempurna! Desainnya elegan, warnanya soft, dan nyaman dipakai sepanjang hari.',
+                date: '2 minggu lalu',
+                likes: 78
+            },
+            {
+                user: 'Rani Wijaya',
+                avatar: 'https://picsum.photos/80/80?random=4',
+                productId: 'p4',
+                productName: 'Denim Wide Leg Pants',
+                productImage: 'https://picsum.photos/200/200?random=4',
+                rating: 4,
+                comment: 'Celana jeans dengan model wide leg yang lagi hits! Fit-nya pas dan cocok dipadu berbagai top.',
+                date: '3 minggu lalu',
+                likes: 51
+            },
+            {
+                user: 'Lisa Manobal',
+                avatar: 'https://picsum.photos/80/80?random=5',
+                productId: 'p6',
+                productName: 'Crop Top Premium',
+                productImage: 'https://picsum.photos/200/200?random=6',
+                rating: 4.5,
+                comment: 'Crop top ini bagus! Bahannya adem dan tidak transparan. Desainnya simple tapi classy.',
+                date: '1 bulan lalu',
+                likes: 89
+            },
+            {
+                user: 'Emma Wilson',
+                avatar: 'https://picsum.photos/80/80?random=6',
+                productId: 'p3',
+                productName: 'Basic Jilbab Segiempat Voal',
+                productImage: 'https://picsum.photos/200/200?random=3',
+                rating: 5,
+                comment: 'Jilbab voal ini terbaik! Bahannya adem, mudah dibentuk, harga terjangkau dengan kualitas terbaik.',
+                date: '1 bulan lalu',
+                likes: 67
+            }
+        ];
+
+        // Render recommended users
+        function renderRecommendedUsers() {
+            const container = $('#recommended-users');
+            container.empty();
+            
+            COMMUNITY_USERS.slice(0, 6).forEach(user => {
+                const isFollowing = DUMMY_FOLLOW_DATA.following.includes(user.name);
+                const html = `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="user-card">
+                            <img src="${user.avatar}" alt="${user.name}" class="user-avatar">
+                            <h5 class="fw-bold mb-1">${user.name}</h5>
+                            <p class="text-muted small mb-2">${user.style}</p>
+                            <p class="small mb-3"><i class="bi bi-people-fill text-warning"></i> ${user.followers} Followers</p>
+                            <button class="btn btn-sm ${isFollowing ? 'btn-danger' : 'btn-warning'} follow-btn" onclick="toggleFollowCommunity('${user.name}')">
+                                <i class="bi ${isFollowing ? 'bi-check-lg' : 'bi-person-plus'}"></i> 
+                                ${isFollowing ? 'Sedang Diikuti' : 'Follow'}
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary follow-btn" onclick="openChatModal('${user.name}')">
+                                <i class="bi bi-chat-dots"></i> Chat
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.append(html);
+            });
+        }
+
+        // Render following list
+        function renderFollowingList() {
+            const container = $('#following-list');
+            const followingUsers = DUMMY_FOLLOW_DATA.following;
+            
+            if (followingUsers.length === 0) {
+                container.html('<p class="text-muted text-center">Anda belum mengikuti siapa pun. Mulai follow user lain!</p>');
+                return;
+            }
+
+            let html = '';
+            followingUsers.forEach(name => {
+                const user = COMMUNITY_USERS.find(u => u.name === name) || { name, followers: 0, style: 'Fashion Enthusiast' };
+                html += `
+                    <div class="follower-item">
+                        <img src="${user.avatar || 'https://picsum.photos/50/50?random=' + name}" alt="${name}" class="follower-avatar">
+                        <div class="follower-info">
+                            <h6 class="mb-0">${name}</h6>
+                            <p>${user.style || 'Fashion Enthusiast'}</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="toggleFollowCommunity('${name}')">
+                            <i class="bi bi-x"></i> Unfollow
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary ms-2" onclick="openChatModal('${name}')">
+                            <i class="bi bi-chat"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            container.html(html);
+            $('#following-count').text(followingUsers.length);
+        }
+
+        // Render followers list
+        function renderFollowersList() {
+            const container = $('#followers-list');
+            const followers = DUMMY_FOLLOW_DATA.followers;
+            
+            if (followers.length === 0) {
+                container.html('<p class="text-muted text-center">Anda belum memiliki followers. Bagikan konten menarik untuk mendapatkan followers!</p>');
+                return;
+            }
+
+            let html = '';
+            followers.forEach(name => {
+                const user = COMMUNITY_USERS.find(u => u.name === name) || { name, followers: 0, style: 'Fashion Enthusiast' };
+                html += `
+                    <div class="follower-item">
+                        <img src="${user.avatar || 'https://picsum.photos/50/50?random=' + name}" alt="${name}" class="follower-avatar">
+                        <div class="follower-info">
+                            <h6 class="mb-0">${name}</h6>
+                            <p>${user.style || 'Fashion Enthusiast'}</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" onclick="toggleFollowCommunity('${name}')">
+                            <i class="bi bi-person-plus"></i> Follow Back
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary ms-2" onclick="openChatModal('${name}')">
+                            <i class="bi bi-chat"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            container.html(html);
+            $('#followers-count').text(followers.length);
+        }
+
+        // Render product reviews
+        function renderProductReviews() {
+            const container = $('#reviews-feed');
+            container.empty();
+
+            PRODUCT_REVIEWS.forEach(review => {
+                const starHtml = Array(5).fill().map((_, i) => 
+                    `<i class="bi ${i < Math.floor(review.rating) ? 'bi-star-fill' : i < review.rating ? 'bi-star-half' : 'bi-star'} text-warning"></i>`
+                ).join('');
+
+                const reviewCard = `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-header bg-light border-0 py-3 d-flex align-items-center gap-2">
+                                <img src="${review.avatar}" alt="${review.user}" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0 fw-bold">${review.user}</h6>
+                                    <small class="text-muted">${review.date}</small>
+                                </div>
+                                <div class="text-warning">${starHtml}</div>
+                            </div>
+
+                            <img src="${review.productImage}" class="card-img-top" alt="${review.productName}" style="height: 150px; object-fit: cover;">
+
+                            <div class="card-body">
+                                <a href="detail-produk.html?id=${review.productId}" class="text-decoration-none text-dark">
+                                    <h5 class="card-title fw-bold text-dark">${review.productName}</h5>
+                                </a>
+                                <p class="card-text text-muted small">${review.comment}</p>
+                                
+                                <div class="d-flex gap-2 mt-3">
+                                    <a href="detail-produk.html?id=${review.productId}" class="btn btn-sm btn-warning flex-grow-1">
+                                        <i class="bi bi-eye me-1"></i>Lihat Produk
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-heart"></i> ${review.likes}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.append(reviewCard);
+            });
+        }
+
+        // Toggle follow
+        window.toggleFollowCommunity = function(userName) {
+            let following = DUMMY_FOLLOW_DATA.following;
+            const index = following.indexOf(userName);
+            
+            if (index > -1) {
+                following.splice(index, 1);
+                alert(`Anda berhenti mengikuti ${userName}`);
+            } else {
+                following.push(userName);
+                alert(`Anda sekarang mengikuti ${userName}!`);
+            }
+            
+            renderRecommendedUsers();
+            renderFollowingList();
+        }
+
+        // Open chat modal
+        window.openChatModal = function(contactName) {
+            const chatHistory = getChatHistory(contactName);
+            const modalBody = $('#chat-modal-body');
+            const modalTitle = $('#chatModalLabel');
+
+            modalTitle.html(`<i class="bi bi-chat-dots-fill me-2"></i>${contactName}`);
+            modalBody.empty();
+
+            if (chatHistory.length === 0) {
+                modalBody.html('<p class="text-center text-muted mt-5">Mulai percakapan dengan ' + contactName + '</p>');
+            } else {
+                chatHistory.forEach(chat => {
+                    const isUser = chat.sender === localStorage.getItem('username');
+                    const chatBubble = `
+                        <div class="d-flex ${isUser ? 'justify-content-end' : 'justify-content-start'} mb-3">
+                            <div class="chat-bubble p-2 rounded-3 ${isUser ? 'bg-warning text-dark' : 'bg-light border'}">
+                                <p class="mb-0 small">${chat.message}</p>
+                                <p class="text-end mb-0" style="font-size: 0.65rem; opacity: 0.7;">${new Date(chat.timestamp).toLocaleTimeString('id-ID', { hour: '2-digit', minute:'2-digit' })}</p>
+                            </div>
+                        </div>
+                    `;
+                    modalBody.append(chatBubble);
+                });
+            }
+
+            const modal = new bootstrap.Modal(document.getElementById('chatModal'));
+            modal.show();
+            modalBody.scrollTop(modalBody[0].scrollHeight);
+        }
+
+        // Send chat
+        window.sendChat = function(event) {
+            event.preventDefault();
+            const chatInput = $('#chat-input-message');
+            const message = chatInput.val().trim();
+            
+            if (message) {
+                const modalBody = $('#chat-modal-body');
+                const newMessageHtml = `
+                    <div class="d-flex justify-content-end mb-3">
+                        <div class="chat-bubble p-2 rounded-3 bg-warning text-dark">
+                            <p class="mb-0 small">${message}</p>
+                            <p class="text-end mb-0" style="font-size: 0.65rem; opacity: 0.7;">${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute:'2-digit' })}</p>
+                        </div>
+                    </div>
+                `;
+                modalBody.append(newMessageHtml);
+                chatInput.val('');
+                modalBody.scrollTop(modalBody[0].scrollHeight);
+            }
+        }
+
+        $(document).ready(function() {
+            if (typeof updateCartCount === 'function') { updateCartCount(); }
+            renderRecommendedUsers();
+            renderFollowingList();
+            renderFollowersList();
+            renderProductReviews();
+        });
+    </script>
+</body>
+</html>

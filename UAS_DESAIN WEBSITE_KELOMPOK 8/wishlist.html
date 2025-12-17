@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYNNA - Wishlist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        [data-bs-theme="dark"] .card {
+            background-color: #343a40;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .wishlist-item {
+            border: 1px solid var(--bs-border-color);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .wishlist-item:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        .wishlist-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: var(--bs-tertiary-bg);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body data-bs-theme="light">
+    
+    <nav class="navbar navbar-expand-lg sticky-top bg-body shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">KYNNA</a>
+
+            <div class="d-flex d-lg-none align-items-center gap-2">
+                <button class="btn btn-sm border-0 p-0" id="darkModeToggleMobile" title="Toggle Dark Mode">
+                    <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                    <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-sm border-0 p-1 d-none d-lg-block" id="darkModeToggleDesktop" title="Toggle Dark Mode">
+                        <i class="bi bi-moon-stars-fill light-icon fs-5"></i>
+                        <i class="bi bi-sun-fill dark-icon fs-5" style="display: none;"></i>
+                    </button>
+                    <a href="keranjang.html" class="btn btn-outline-secondary btn-sm position-relative">
+                        <i class="bi bi-cart"></i> <span class="d-none d-lg-inline">Keranjang</span>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" id="cart-count">0</span>
+                    </a>
+                    <div id="auth-links"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h1 class="display-6 fw-bold mb-2"><i class="bi bi-heart-fill me-2 text-danger"></i>Wishlist Saya</h1>
+        <p class="lead text-muted mb-5">Simpan produk favorit untuk dibeli kemudian atau bagikan dengan teman.</p>
+
+        <!-- Wishlist Items -->
+        <div id="wishlistContainer">
+            <div class="empty-state">
+                <i class="bi bi-heart"></i>
+                <h4 class="fw-bold">Wishlist Anda Kosong</h4>
+                <p class="text-muted mb-4">Mulai tambahkan produk favorit Anda ke wishlist!</p>
+                <a href="produk.html" class="btn btn-warning">
+                    <i class="bi bi-shop me-2"></i>Jelajahi Produk
+                </a>
+            </div>
+        </div>
+
+        <!-- Wishlist Stats -->
+        <div class="row g-4 mt-5" id="statsContainer" style="display: none;">
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <h6 class="text-muted mb-0">Total Item</h6>
+                    <h3 class="fw-bold text-warning" id="totalItems">0</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <h6 class="text-muted mb-0">Total Harga</h6>
+                    <h3 class="fw-bold text-warning" id="totalPrice">Rp0</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <h6 class="text-muted mb-0">Hemat Hingga</h6>
+                    <h3 class="fw-bold text-success" id="savings">Rp0</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex gap-2 mt-4" id="actionButtons" style="display: none;">
+            <button class="btn btn-warning btn-lg flex-grow-1" onclick="addAllToCart()">
+                <i class="bi bi-cart-plus me-2"></i>Tambahkan Semua ke Keranjang
+            </button>
+            <button class="btn btn-outline-danger btn-lg" onclick="clearWishlist()">
+                <i class="bi bi-trash me-2"></i>Hapus Semua
+            </button>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 mt-5 border-top">
+        <p class="mb-0 small text-muted">&copy; 2024 KYNNA Fashion. Style that Speaks You.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        // Helper function untuk format rupiah
+        function formatRupiah(number) {
+            return 'Rp' + (number).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        // Data produk KYNNA
+        const KYNNA_PRODUCTS = {
+            'p1': { name: 'Premium Plisket Skirt', price: 215000, image: 'https://picsum.photos/250/200?random=1' },
+            'p2': { name: 'Oversize T-Shirt White', price: 120000, image: 'https://picsum.photos/250/200?random=2' },
+            'p3': { name: 'Basic Jilbab Segiempat Voal', price: 55000, image: 'https://picsum.photos/250/200?random=3' },
+            'p4': { name: 'Denim Wide Leg Pants', price: 250000, image: 'https://picsum.photos/250/200?random=4' },
+            'p5': { name: 'Cardigan Rajut Oversize', price: 185000, image: 'https://picsum.photos/250/200?random=5' },
+            'p6': { name: 'Crop Top Premium', price: 95000, image: 'https://picsum.photos/250/200?random=6' },
+            'p7': { name: 'Luxury Scarf Motif KYNNA', price: 145000, image: 'https://picsum.photos/250/200?random=7' },
+            'p8': { name: 'Kemeja Katun Basic', price: 165000, image: 'https://picsum.photos/250/200?random=8' }
+        };
+
+        // Load wishlist dari localStorage
+        function loadWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const container = $('#wishlistContainer');
+            
+            if (wishlist.length === 0) {
+                container.html(`
+                    <div class="empty-state">
+                        <i class="bi bi-heart"></i>
+                        <h4 class="fw-bold">Wishlist Anda Kosong</h4>
+                        <p class="text-muted mb-4">Mulai tambahkan produk favorit Anda ke wishlist!</p>
+                        <a href="produk.html" class="btn btn-warning">
+                            <i class="bi bi-shop me-2"></i>Jelajahi Produk
+                        </a>
+                    </div>
+                `);
+                $('#statsContainer').hide();
+                $('#actionButtons').hide();
+                return;
+            }
+
+            container.empty();
+            let totalPrice = 0;
+
+            wishlist.forEach(productId => {
+                const product = KYNNA_PRODUCTS[productId];
+                if (!product) return;
+
+                totalPrice += product.price;
+
+                const html = `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card wishlist-item h-100">
+                            <img src="${product.image}" class="wishlist-image" alt="${product.name}">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">${product.name}</h5>
+                                <p class="card-text text-warning fw-bold mb-3">${formatRupiah(product.price)}</p>
+                                
+                                <div class="d-flex gap-2 mt-auto">
+                                    <a href="detail-produk.html?id=${productId}" class="btn btn-sm btn-warning flex-grow-1">
+                                        <i class="bi bi-eye me-1"></i>Lihat
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="removeFromWishlist('${productId}')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.append(html);
+            });
+
+            // Update stats
+            $('#totalItems').text(wishlist.length);
+            $('#totalPrice').text(formatRupiah(totalPrice));
+            $('#savings').text(formatRupiah(Math.round(totalPrice * 0.1))); // Simulasi hemat 10%
+            
+            $('#statsContainer').show();
+            $('#actionButtons').show();
+
+            // Wrap items dalam row
+            container.wrap('<div class="row g-4"></div>');
+        }
+
+        // Tambah ke wishlist
+        window.addToWishlist = function(productId) {
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            if (!wishlist.includes(productId)) {
+                wishlist.push(productId);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                alert('Produk ditambahkan ke wishlist!');
+            } else {
+                alert('Produk sudah ada di wishlist Anda.');
+            }
+        }
+
+        // Hapus dari wishlist
+        window.removeFromWishlist = function(productId) {
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            wishlist = wishlist.filter(id => id !== productId);
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            loadWishlist();
+        }
+
+        // Tambah semua ke keranjang
+        window.addAllToCart = function() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            if (wishlist.length === 0) {
+                alert('Wishlist Anda kosong!');
+                return;
+            }
+
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            wishlist.forEach(productId => {
+                const product = KYNNA_PRODUCTS[productId];
+                if (!product) return;
+
+                const variantId = `${productId}-default`;
+                const existingItem = cart.find(item => item.variantId === variantId);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: productId,
+                        variantId: variantId,
+                        name: product.name,
+                        price: product.price,
+                        quantity: 1,
+                        color: 'Default',
+                        size: 'All Size',
+                        imageClass: 'placeholder-img-baju'
+                    });
+                }
+            });
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('Semua produk ditambahkan ke keranjang!');
+            window.location.href = 'keranjang.html';
+        }
+
+        // Hapus semua wishlist
+        window.clearWishlist = function() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua item dari wishlist?')) {
+                localStorage.removeItem('wishlist');
+                loadWishlist();
+                alert('Wishlist berhasil dikosongkan.');
+            }
+        }
+
+        $(document).ready(function() {
+            if (typeof updateCartCount === 'function') { updateCartCount(); }
+            loadWishlist();
+        });
+    </script>
+</body>
+</html>
